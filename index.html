@@ -1,0 +1,461 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { BookOpen, CheckCircle, HelpCircle, ChevronRight, Award, Highlighter, ArrowRight } from 'lucide-react';
+
+// --- DATA & CONTENT ---
+
+const PART_1_TEXT = `Can we control our dreams?
+
+Strange as it seems, the answer is yes - and it could help us solve our problems.
+
+Do we have any influence over the often strange, wandering, night-time journeys in our mind? Could we learn to dream differently, getting rid of repeated nightmares or finding answers to the problems that we cannot solve in daylight hours? Strange though it may seem, the answer is yes. Research suggests that, using practical and psychological techniques, we can influence our dreams and use them to draw on the vast, largely unused resource of our unconscious mind.
+
+Deirdre Barrett, an assistant clinical professor of psychology at Harvard Medical School, is convinced we all have the power to manage our dreams. 'If you want to dream about a particular subject,' she says, focus on it once you are in bed. [1] You can also place an object or photo that represents the desired dream on your bedside table,' Barrett says.
+
+Another key factor in using one's dreams creatively is to avoid jumping out of bed the moment you wake up. [2] 'If you don't recall a dream immediately, lie still and see if a thought or image comes to mind,' Barrett says. 'Sometimes a whole dream will come flooding back.'
+
+The point of this second strategy is to make use of the information presented by our unconscious as we sleep. It's hard to put an exact figure on the ratio of our unconscious to conscious mind, but psychologists estimate it to be nine to one. We may believe that thinking is our best problem-solving strategy, but the power of our conscious mind is relatively tiny. [3] So, letting the unconscious mind work on it may be healthier and more productive.
+
+Barrett put this to the test in a week-long study with college students; she asked them to use dreaming as a way of finding ways of dealing with a particular problem. [4] 'If we're stuck on a problem, it's our waking, logical way of thinking that's stuck,' Barrett says. 'The dream's power lies in the fact that it's a different manner of thought - it adds to and develops what we've already done while awake.'
+
+Most of us enjoy the rich, pleasantly strange experience of dreaming (and we all dream - some people just don't remember it). But no one enjoys nightmares that keep coming back, or the kind of unpleasant dreams from which you wake up sweating. [5] 'It's very common for them to have nightmares about being chased by a monster,' says Delphi Ellis, a counsellor and dream expert. 'This often happens as they get older and become aware of their place in the huge world.'
+
+'As an adult, troubling or frightening dreams are often an indication of difficult issues from the past,' Ellis says. [6] They and all other kinds of dreams are an incredibly valuable resource, which most of us simply ignore. So, learn to listen to them, even the horrible ones - they're always trying to tell you something.'`;
+
+const PART_2_TEXT = `Cycling Home from Siberia, by Robert Lilwall
+
+We had been flying east all night and I awoke to notice that it was already daylight. Looking out of the window onto the empty landscape below, the dark shades of brown and green reassured me that, although it was mid-September, it had not yet started snowing in Siberia. I could see no sign of human life and the view rolled away in an otherworldly blend of mountains, streams and forests to an endless horizon.
+
+My Russian neighbour Sergei woke up and smiled at me sleepily. I had told him that I was flying to the far-eastern Siberian city of Magadan with only a one-way ticket because it was my intention to return home to England by bicycle. 'But, Robert,' he had reasoned with me, 'there is no road from Magadan; you cannot ride a bicycle.' I explained that I had reason to believe that there was a road, though not many people used it these days.
+
+'Alone?' he asked, pointing at me.
+'No, I will be riding with a friend called Al.'
+'Just one friend?'
+'Yes, just one,' I nodded. Sergei still looked unconvinced and with just one word 'Holodna' (cold) he pointed outside. I tried to bolster my case by explaining to Sergei with hand gestures that I had a lot of warm clothes, though I left out the fact that, because my trip was self-funded, I was on a tight budget. Most of my clothes and equipment had been bought at slashed prices. In reality, I was not at all sure they would be up to the job. This was especially true of my enormous postman's over-trousers which I had bought for £10.
+
+My life of travel had all started in a lecture hall in Scotland several years ago. The hall that morning was full of students slumped in their seats. Some were taking notes, without energy. The lecturer droned on. I was thinking hard about a particular dilemma. Should I ask him or not? 'Well, why not?' I tore a fresh sheet from my pad and wrote, 'Hi Al, do you want to cycle across the Karakorum Highway between Pakistan and China this summer? Rob.' In the row in front of me slouched Al, my old school friend. I tapped him on the shoulder and passed the note. He tried to decipher my scrawl, scratched his head, wrote something and passed it back. I unfolded it and held my breath while I read. 'OK,' it said.
+
+Six years later I was going to join Al in Siberia. I had been working as a geography teacher and although I was still far from having full control of my classes, the job did tick many important boxes for me. It was frequently challenging, rarely boring, often fulfilling and of course there were great long holidays in which to chase adventures. Twice since I started teaching, I had used these holidays to go to meet Al. He had caught the adventuring bug in a big way after our bike ride through Pakistan and so had decided to do something far more relaxing than teaching: to cycle around the world. I was now joining him for the Siberian part of his trip.
+
+Ever since that first ride, we had taken together, Al had been setting himself greater and greater challenges. This round-the-world by-bike trip was certainly his greatest so far. At times he thought that the ride, or the road, would break him. Although it sounded tough, I envied him in many ways. He was having an extraordinary adventure, finding that he could deal with each new challenge even if it seemed impossible. He was proving wrong the sceptics who had told him he could not do it. He was doing something that scared him nearly every day and it made him feel alive.`;
+
+const PART_3_TEXT = `Teenage success stories
+
+A Balamurali Ambati, doctor
+Balamurali Ambati was clearly very talented as a boy, studied hard at school and did well. Along with his older brother, he co-authored a medical manual aged just 11 aimed at would-be doctors. It was already obvious what he wanted to become a doctor, and so he worked hard to achieve his dream. He graduated from New York University when he was 13, began medical school when he was 14, attending the Mount Sinai School of Medicine, also in New York. Being very tall (over 1 metre 80 centimetres), he didn't stand out as being different, and so people assumed he was the same age as the other students on his course. He graduated aged just 17, becoming the world's youngest doctor, a record which he still holds. These days, Ambati is now Professor of Neurobiology at the University of Utah, and works as a volunteer with the ORBIS Flying Eye Hospital, practising and teaching in developing nations across the globe.
+
+B Nick D'Aloisio, computer programmer
+Aged just 15, Nick D'Aloisio made headlines with the app he created, Trimit, which reduced news content into short summaries that could be processed in much less time than would be needed to process the original text. When his app received funds from Hong Kong, Nick became the youngest person ever to have received investment of this kind. This helped Nick used to identify criticisms of Trimit's using user comments, and then to redesign the app as Sumly, which was released to much praise in December 2011. Since then, he has published academic articles, studied for an Oxford University degree, and continues to develop his business.
+
+C Luka Sabbat, model
+When you look at the Instagram feed of model, influencer and internet sensation Luka Sabbat, it's easy to see why he's been called 'the internet's coolest teenager'. When he started using social media, his name spread very quickly. 'For some reason, people were really into me. I don't know why' he says modestly. Even as a toddler, Luka was well connected - his babysitter was high-profile model Lara Stone. For Luka and his career, it seems that the only way is up. He models for top brands and it's not unusual for a picture of him just sitting on a chair to get over 30,000 likes in a matter of minutes. When Luka has something to say, the online world sits up and takes notice.
+
+D Boris Becker, tennis player
+The German tennis player came to world attention as an unknown 17-year-old when he became Wimbledon champion in London in 1985. His powerful serve, strength and speed on the court enabled him to beat the South African Kevin Curren, then ranked the world's fifth best men's player. The tennis world had never experienced such an extraordinary result. When Becker was a young teenager, becoming a sporting superstar wasn't really on the cards. 'The plan from my parents for me was to finish school, go to university, get a proper degree and learn something respectable. The last thing on everyone's mind was me becoming a tennis professional. But he turned professional at the age of 16, and the rest is history. Becker's success prompted adolescents all over the world to take up the game, hit the ball hard and try to do their very best. Becker now lives in Switzerland.`;
+
+const DATA = {
+  part1: {
+    title: "Part 1: Gapped Text",
+    description: "Choose the correct sentence (A-G) for each gap (1-6).",
+    text: PART_1_TEXT,
+    questions: [
+      {
+        id: 1,
+        gap: "1",
+        answer: "E",
+        textFragment: "focus on it once you are in bed. [1] You can also place an object",
+        explanation: "Sentence E mentions 'form a picture in your mind'. This links 'focus on it' (before the gap) with 'place an object' (after the gap).",
+        evidence: "focus on it once you are in bed."
+      },
+      {
+        id: 2,
+        gap: "2",
+        answer: "C",
+        textFragment: "avoid jumping out of bed the moment you wake up. [2] 'If you don't recall",
+        explanation: "Sentence C says 'Doing so means you'll lose half of what your dream contained'. 'Doing so' refers to jumping out of bed.",
+        evidence: "avoid jumping out of bed the moment you wake up."
+      },
+      {
+        id: 3,
+        gap: "3",
+        answer: "G",
+        textFragment: "power of our conscious mind is relatively tiny. [3] So, letting the unconscious",
+        explanation: "Sentence G refers to 'this' (the conscious mind) being linked to stress, explaining why the unconscious (next sentence) is healthier.",
+        evidence: "power of our conscious mind is relatively tiny."
+      },
+      {
+        id: 4,
+        gap: "4",
+        answer: "D",
+        textFragment: "finding ways of dealing with a particular problem. [4] 'If we're stuck on a problem",
+        explanation: "Sentence D provides the statistical results of the study mentioned immediately before: 'About half of them dreamt about it...'.",
+        evidence: "Barrett put this to the test in a week-long study"
+      },
+      {
+        id: 5,
+        gap: "5",
+        answer: "B",
+        textFragment: "wake up sweating. [5] 'It's very common for them to have nightmares",
+        explanation: "Sentence B introduces 'kids' ('scary ones that have such an effect on your kids'). The next sentence refers to 'them' (the kids).",
+        evidence: "unpleasant dreams from which you wake up sweating."
+      },
+      {
+        id: 6,
+        gap: "6",
+        answer: "F",
+        textFragment: "difficult issues from the past,' Ellis says. [6] They and all other kinds of dreams",
+        explanation: "Sentence F explains the consequence of ignoring dreams: the unconscious 'turns up the volume'.",
+        evidence: "troubling or frightening dreams are often an indication of difficult issues from the past"
+      }
+    ]
+  },
+  part2: {
+    title: "Part 2: Multiple Choice",
+    description: "Choose the best answer (A, B, C, or D).",
+    text: PART_2_TEXT,
+    questions: [
+      {
+        id: 1,
+        question: "In the opening paragraph Robert reveals that he was...",
+        options: ["A) grateful night was over", "B) relieved winter hadn't arrived", "C) surprised area was uninhabited", "D) disappointed by colors"],
+        answer: "B",
+        explanation: "He says the colors 'reassured me that, although it was mid-September, it had not yet started snowing'.",
+        evidence: "the dark shades of brown and green reassured me that, although it was mid-September, it had not yet started snowing"
+      },
+      {
+        id: 2,
+        question: "Robert uses the phrase 'bolster my case' (line 27) to show he was...",
+        options: ["A) changing subject", "B) ending conversation", "C) reassuring Sergei", "D) correcting Sergei"],
+        answer: "C",
+        explanation: "Sergei was worried about the cold ('Holodna'). Robert wanted to 'bolster his case' (strengthen his argument) that he would be safe.",
+        evidence: "I tried to bolster my case by explaining to Sergei with hand gestures that I had a lot of warm clothes"
+      },
+      {
+        id: 3,
+        question: "Robert uses the example of the over-trousers to show that...",
+        options: ["A) locals helped him", "B) restricted money for clothes", "C) confident in cold", "D) negotiated prices"],
+        answer: "B",
+        explanation: "He mentions he was on a 'tight budget' and bought items at 'slashed prices'. The £10 trousers illustrate this cheap gear.",
+        evidence: "I was on a tight budget. Most of my clothes and equipment had been bought at slashed prices."
+      },
+      {
+        id: 4,
+        question: "What do we learn about Robert in the lecture hall?",
+        options: ["A) didn't want to be seen", "B) puzzled by lecturer", "C) unsure what to write", "D) apprehensive about friend's reaction"],
+        answer: "D",
+        explanation: "After passing the note, he says 'I unfolded it and held my breath while I read', showing anxiety/apprehension.",
+        evidence: "I unfolded it and held my breath while I read."
+      },
+      {
+        id: 5,
+        question: "How can Robert's attitude to teaching be summarized?",
+        options: ["A) right career choice", "B) only liked holidays", "C) job too stressful", "D) enjoyed respect"],
+        answer: "A",
+        explanation: "He states the job 'did tick many important boxes for me', was 'frequently challenging, rarely boring, often fulfilling'.",
+        evidence: "the job did tick many important boxes for me. It was frequently challenging, rarely boring, often fulfilling"
+      },
+      {
+        id: 6,
+        question: "What does Robert say about Al's round-the-world trip?",
+        options: ["A) never doubted success", "B) hid difficulties", "C) pushing to limit of capabilities", "D) totally fearless"],
+        answer: "C",
+        explanation: "Al was 'setting himself greater and greater challenges' and at times thought the ride 'would break him'.",
+        evidence: "Al had been setting himself greater and greater challenges. This round-the-world by-bike trip was certainly his greatest so far."
+      }
+    ]
+  },
+  part3: {
+    title: "Part 3: Multiple Matching",
+    description: "Match the statement (1-10) to the person (A-D).",
+    text: PART_3_TEXT,
+    questions: [
+      {
+        id: 1,
+        question: "Who wrote a book?",
+        answer: "A",
+        explanation: "Person A 'co-authored a medical manual aged just 11'.",
+        evidence: "he co-authored a medical manual aged just 11 aimed at would-be doctors"
+      },
+      {
+        id: 2,
+        question: "Who found a way to enable people to do something more quickly?",
+        answer: "B",
+        explanation: "Person B created an app that 'reduced news content... processed in much less time'.",
+        evidence: "short summaries that could be processed in much less time than would be needed to process the original text"
+      },
+      {
+        id: 3,
+        question: "Who looked older than he was?",
+        answer: "A",
+        explanation: "Person A was 'very tall... people assumed he was the same age as the other students'.",
+        evidence: "Being very tall (over 1 metre 80 centimetres), he didn't stand out as being different, and so people assumed he was the same age"
+      },
+      {
+        id: 4,
+        question: "Who now visits other countries?",
+        answer: "A",
+        explanation: "Person A works in 'developing nations across the globe'.",
+        evidence: "practising and teaching in developing nations across the globe."
+      },
+      {
+        id: 5,
+        question: "Who chose an unexpected career?",
+        answer: "D",
+        explanation: "For Person D, 'The last thing on everyone's mind was me becoming a tennis professional'.",
+        evidence: "The last thing on everyone's mind was me becoming a tennis professional."
+      },
+      {
+        id: 6,
+        question: "Who broke a record for raising money?",
+        answer: "B",
+        explanation: "Person B became the 'youngest person ever to have received investment of this kind'.",
+        evidence: "Nick became the youngest person ever to have received investment of this kind."
+      },
+      {
+        id: 7,
+        question: "Who was surprised by his own popularity?",
+        answer: "C",
+        explanation: "Person C says: 'For some reason, people were really into me. I don't know why'.",
+        evidence: "'For some reason, people were really into me. I don't know why' he says modestly."
+      },
+      {
+        id: 8,
+        question: "Who inspired other teenagers to succeed?",
+        answer: "D",
+        explanation: "Person D's success 'prompted adolescents all over the world to take up the game'.",
+        evidence: "Becker's success prompted adolescents all over the world to take up the game"
+      },
+      {
+        id: 9,
+        question: "Who was looked after by a well-known person?",
+        answer: "C",
+        explanation: "Person C's 'babysitter was high-profile model Lara Stone'.",
+        evidence: "his babysitter was high-profile model Lara Stone."
+      },
+      {
+        id: 10,
+        question: "Who used feedback to improve an idea?",
+        answer: "B",
+        explanation: "Person B used 'user comments, and then to redesign the app'.",
+        evidence: "identify criticisms of Trimit's using user comments, and then to redesign the app"
+      }
+    ]
+  }
+};
+
+// --- COMPONENTS ---
+
+const Header = () => (
+  <header className="bg-emerald-900 text-white p-4 shadow-md flex justify-between items-center sticky top-0 z-20">
+    <div>
+      <h1 className="text-xl font-bold tracking-wider">DARÜŞŞAFAKA HIGH SCHOOL</h1>
+      <p className="text-xs text-emerald-300 opacity-90 tracking-widest uppercase">Midweek Homework • Prep A/B/C/D</p>
+    </div>
+    <div className="text-right">
+      <div className="text-sm font-semibold">FCE READING TEST</div>
+      <div className="text-xs opacity-75">Due: 07.02.2026</div>
+    </div>
+  </header>
+);
+
+const SectionTab = ({ active, label, onClick }) => (
+  <button
+    onClick={onClick}
+    className={`px-6 py-3 font-medium text-sm transition-all duration-200 border-b-2 ${
+      active
+        ? 'border-emerald-600 text-emerald-800 bg-emerald-50'
+        : 'border-transparent text-gray-500 hover:text-emerald-600 hover:bg-gray-50'
+    }`}
+  >
+    {label}
+  </button>
+);
+
+const HighlightedText = ({ content, evidence }) => {
+  if (!evidence) return <div className="whitespace-pre-wrap text-gray-700 leading-relaxed font-serif text-lg">{content}</div>;
+
+  const parts = content.split(evidence);
+  
+  if (parts.length === 1) return <div className="whitespace-pre-wrap text-gray-700 leading-relaxed font-serif text-lg">{content}</div>;
+
+  return (
+    <div className="whitespace-pre-wrap text-gray-700 leading-relaxed font-serif text-lg">
+      {parts.map((part, i) => (
+        <React.Fragment key={i}>
+          {part}
+          {i < parts.length - 1 && (
+            <span className="bg-yellow-200 text-gray-900 px-1 py-0.5 rounded transition-all duration-500 font-semibold shadow-sm border-b-2 border-yellow-300">
+              {evidence}
+            </span>
+          )}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
+
+const QuestionCard = ({ item, isSelected, onSelect, type }) => {
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    if (!isSelected) setRevealed(false);
+  }, [isSelected]);
+
+  const handleReveal = (e) => {
+    e.stopPropagation();
+    onSelect(item.id);
+    setRevealed(true);
+  };
+
+  return (
+    <div
+      onClick={() => onSelect(item.id)}
+      className={`mb-4 p-4 rounded-xl border transition-all duration-300 cursor-pointer ${
+        isSelected
+          ? 'bg-white border-emerald-500 shadow-lg ring-1 ring-emerald-500 transform scale-[1.02]'
+          : 'bg-white border-gray-200 shadow-sm hover:shadow-md hover:border-emerald-300'
+      }`}
+    >
+      <div className="flex justify-between items-start mb-2">
+        <div className="flex items-center gap-2">
+            <span className="flex items-center justify-center w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">
+                {type === 'part1' ? item.gap : item.id}
+            </span>
+            <span className="font-semibold text-gray-700">
+                {type === 'part1' ? `Gap ${item.gap}` : `Question ${item.id}`}
+            </span>
+        </div>
+        {!revealed ? (
+          <button
+            onClick={handleReveal}
+            className="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-full hover:bg-emerald-700 transition-colors flex items-center gap-1 shadow-sm"
+          >
+            Show Answer <ChevronRight size={12} />
+          </button>
+        ) : (
+          <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full flex items-center gap-1 border border-emerald-100">
+            <CheckCircle size={12} /> Answer: {item.answer}
+          </span>
+        )}
+      </div>
+
+      <div className="text-sm text-gray-600 mb-3">
+        {type === 'part2' ? (
+          <div className="font-medium text-gray-800 mb-2">{item.question}</div>
+        ) : type === 'part3' ? (
+          <div className="font-medium text-gray-800 mb-2">{item.question}</div>
+        ) : (
+           <div className="italic text-gray-500">Find the missing sentence...</div>
+        )}
+        
+        {/* For multiple choice options */}
+        {item.options && (
+            <div className="grid grid-cols-1 gap-1 mt-2 pl-2">
+                {item.options.map((opt, i) => (
+                    <div key={i} className={`text-xs p-1 rounded ${revealed && opt.startsWith(item.answer) ? 'bg-green-100 text-green-800 font-semibold' : 'text-gray-500'}`}>
+                        {opt}
+                    </div>
+                ))}
+            </div>
+        )}
+      </div>
+
+      {revealed && (
+        <div className="mt-3 pt-3 border-t border-gray-100 animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="flex items-start gap-2 text-sm text-gray-600 bg-gray-50 p-3 rounded-lg border border-gray-100">
+            <Highlighter className="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0" />
+            <div>
+              <span className="block text-xs font-bold text-gray-500 uppercase tracking-wide mb-1">Evidence & Explanation</span>
+              <p className="leading-relaxed text-gray-800">{item.explanation}</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default function App() {
+  const [activePart, setActivePart] = useState('part1');
+  const [selectedQuestionId, setSelectedQuestionId] = useState(null);
+  const scrollRef = useRef(null);
+
+  const currentData = DATA[activePart];
+
+  // Reset selection when changing parts
+  useEffect(() => {
+    setSelectedQuestionId(null);
+    if (scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [activePart]);
+
+  const activeQuestion = currentData.questions.find(q => q.id === selectedQuestionId);
+
+  return (
+    <div className="flex flex-col h-screen bg-gray-50 font-sans text-gray-900 overflow-hidden">
+      <Header />
+
+      <div className="bg-white border-b border-gray-200 shadow-sm flex justify-center z-10">
+        <div className="flex overflow-x-auto no-scrollbar">
+          <SectionTab active={activePart === 'part1'} label="Part 1: Gapped Text" onClick={() => setActivePart('part1')} />
+          <SectionTab active={activePart === 'part2'} label="Part 2: Multiple Choice" onClick={() => setActivePart('part2')} />
+          <SectionTab active={activePart === 'part3'} label="Part 3: Matching" onClick={() => setActivePart('part3')} />
+        </div>
+      </div>
+
+      <main className="flex-1 flex flex-col md:flex-row overflow-hidden max-w-7xl mx-auto w-full">
+        {/* Left Panel: Reading Text */}
+        <div className="flex-1 overflow-hidden flex flex-col border-r border-gray-200 bg-white">
+          <div className="p-4 bg-gray-50 border-b border-gray-100 flex items-center justify-between">
+             <div className="flex items-center gap-2 text-emerald-800 font-bold">
+                 <BookOpen size={18} />
+                 <span>Reading Passage</span>
+             </div>
+             {activeQuestion && (
+                 <span className="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded border border-yellow-200 animate-pulse">
+                     Highlighting evidence for Q{activeQuestion.id}...
+                 </span>
+             )}
+          </div>
+          <div 
+            ref={scrollRef}
+            className="flex-1 overflow-y-auto p-8 scroll-smooth"
+          >
+            <HighlightedText 
+                content={currentData.text} 
+                evidence={activeQuestion ? activeQuestion.evidence : null} 
+            />
+            <div className="h-20" /> {/* Bottom spacing */}
+          </div>
+        </div>
+
+        {/* Right Panel: Questions */}
+        <div className="w-full md:w-[450px] bg-gray-50 flex flex-col border-l border-gray-200 shadow-inner">
+          <div className="p-5 border-b border-gray-200 bg-white sticky top-0 z-10">
+            <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
+              <HelpCircle size={20} className="text-emerald-600" />
+              {currentData.title}
+            </h2>
+            <p className="text-sm text-gray-500 mt-1">{currentData.description}</p>
+          </div>
+          
+          <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+            {currentData.questions.map((item) => (
+              <QuestionCard
+                key={item.id}
+                item={item}
+                isSelected={selectedQuestionId === item.id}
+                onSelect={setSelectedQuestionId}
+                type={activePart}
+              />
+            ))}
+            
+            <div className="mt-8 p-6 bg-emerald-100 rounded-xl text-center">
+                <Award className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
+                <h3 className="font-bold text-emerald-800">Review Complete?</h3>
+                <p className="text-sm text-emerald-700 mt-1">Great job! Remember to review vocabulary for the exam.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
